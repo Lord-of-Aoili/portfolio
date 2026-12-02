@@ -1,26 +1,289 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Luke's Portfolio</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Description">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke Read · Software engineer</title>
+<meta name="description" content="Luke Read builds software for aerial powerline inspection: geospatial imagery processing, field tools and review platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E9EEEA;
+    --paper-deep: #DDE5E0;
+    --ink: #17302C;
+    --ink-soft: #3F5753;
+    --wire: #4D6B66;
+    --contour: #C3D0C9;
+    --hot: #E8501F;
+    --white: #FFFFFF;
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--hot); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+  /* ---------- Hero ---------- */
+  header.hero { padding-top: clamp(40px, 8vw, 88px); }
+  .name {
+    margin: 0;
+    font-size: clamp(3rem, 10vw, 7.25rem);
+    line-height: 0.92;
+    font-weight: 820;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    margin: 18px 0 0;
+    max-width: 30ch;
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+    line-height: 1.25;
+    font-weight: 420;
+    font-variation-settings: "wdth" 88;
+    color: var(--ink-soft);
+  }
+
+  .plan { margin: clamp(32px, 6vw, 56px) 0 0; }
+  .plan svg { display: block; width: 100%; height: auto; background: var(--paper-deep); border-radius: 3px; }
+  .plan figcaption {
+    margin-top: 10px;
+    max-width: 70ch;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-variation-settings: "wdth" 90;
+  }
+  .footprint { animation: sweep 7s cubic-bezier(.45,.05,.4,1) 0.4s 1 both; }
+  .hotspot { opacity: 0; animation: flare 0.6s ease-out 5.6s 1 forwards; }
+  @keyframes sweep { from { transform: translateX(-560px); } to { transform: translateX(0); } }
+  @keyframes flare { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .footprint, .hotspot { animation: none; opacity: 1; transform: none; }
+  }
+
+  /* ---------- Body ---------- */
+  main section { padding-top: clamp(48px, 8vw, 88px); }
+  h2 {
+    margin: 0 0 20px;
+    font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+    line-height: 1.1;
+    font-weight: 760;
+    font-variation-settings: "wdth" 112;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-weight: 720;
+    font-variation-settings: "wdth" 108;
+  }
+  p { margin: 0 0 1em; max-width: var(--measure); }
+  .stack { margin: 4px 0 12px; color: var(--ink-soft); font-size: 0.95rem; font-variation-settings: "wdth" 90; }
+
+  .intro p:first-child { font-size: 1.2rem; line-height: 1.55; }
+
+  /* Feature project: loggers */
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--contour);
+  }
+  .feature ul { margin: 0 0 1.2em; padding-left: 1.1em; max-width: var(--measure); }
+  .feature li { margin-bottom: 0.35em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+  .shots { display: grid; gap: 16px; }
+  .shot {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--contour);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot.tall img { max-height: 380px; object-fit: cover; object-position: top; }
+  .shot figcaption { padding: 8px 12px; font-size: 0.85rem; color: var(--ink-soft); border-top: 1px solid var(--contour); }
+  .video { position: relative; display: block; }
+  .video::after {
+    content: "";
+    position: absolute; left: 50%; top: 50%;
+    width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/28px no-repeat;
+  }
+
+  /* Other projects */
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 8px clamp(24px, 5vw, 64px);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--contour);
+  }
+  .projects li p:last-child { margin-bottom: 0; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 0.95rem; font-variation-settings: "wdth" 90; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--hot); }
+
+  footer.wrap { padding-top: clamp(56px, 9vw, 104px); padding-bottom: 48px; }
+  footer p { margin: 0 0 6px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 1.15rem; font-weight: 560; font-variation-settings: "wdth" 105; }
+
+  @media (max-width: 760px) {
+    .feature, .projects li { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <script>
-    window.$docsify = {
-      name: "Luke's Portfolio",
-      repo: "",
-      loadSidebar: true,  
-      subMaxLevel: 2,
-      loadNavbar: false,
-      coverpage: false,  
-      themeColor: "#42b983"
-    }
-  </script>
-  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+
+<header class="hero wrap">
+  <h1 class="name">Luke Read</h1>
+  <p class="role">I build software for aerial powerline inspection, from the aircraft to the client report.</p>
+
+  <figure class="plan">
+    <svg viewBox="0 0 1120 300" role="img" aria-labelledby="plan-title">
+      <title id="plan-title">Plan view of a transmission line with a photo's ground footprint moving along it</title>
+      <!-- terrain contours -->
+      <g fill="none" stroke="#C3D0C9" stroke-width="1.2">
+        <path d="M-20 60 C 160 20, 300 110, 480 70 S 820 10, 1140 80"/>
+        <path d="M-20 100 C 180 60, 320 150, 500 110 S 840 50, 1140 120"/>
+        <path d="M-20 225 C 200 190, 380 270, 560 230 S 900 190, 1140 250"/>
+        <path d="M-20 265 C 220 235, 400 305, 590 268 S 920 235, 1140 285"/>
+        <path d="M640 150 c 40 -40, 130 -40, 160 0 s -40 60, -90 50 s -100 -20, -70 -50z"/>
+        <path d="M665 152 c 25 -22, 80 -22, 100 0 s -25 34, -55 28 s -62 -12, -45 -28z"/>
+        <path d="M170 160 c 30 -26, 90 -20, 104 6 s -36 40, -70 32 s -58 -20, -34 -38z"/>
+      </g>
+      <!-- easement corridor -->
+      <path d="M0 155 L1120 135" stroke="#DDE5E0" stroke-width="0"/>
+      <g stroke="#B5C4BC" stroke-width="1" stroke-dasharray="6 6">
+        <line x1="0" y1="128" x2="1120" y2="108"/>
+        <line x1="0" y1="182" x2="1120" y2="162"/>
+      </g>
+      <!-- conductors -->
+      <g stroke="#4D6B66" stroke-width="1.6" fill="none">
+        <line x1="0" y1="149" x2="1120" y2="129"/>
+        <line x1="0" y1="161" x2="1120" y2="141"/>
+      </g>
+      <!-- towers -->
+      <g fill="#E9EEEA" stroke="#17302C" stroke-width="2">
+        <rect x="54"  y="145" width="20" height="20" transform="rotate(-1 64 155)"/>
+        <rect x="314" y="140" width="20" height="20" transform="rotate(-1 324 150)"/>
+        <rect x="574" y="136" width="20" height="20" transform="rotate(-1 584 146)"/>
+        <rect x="834" y="131" width="20" height="20" transform="rotate(-1 844 141)"/>
+        <rect x="1094" y="126" width="20" height="20" transform="rotate(-1 1104 136)"/>
+      </g>
+      <!-- flight track -->
+      <path d="M0 205 L1120 185" stroke="#17302C" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+      <!-- photo footprint sweeping along the line -->
+      <g class="footprint">
+        <polygon points="750,104 900,96 920,176 734,186" fill="rgba(232,80,31,0.12)" stroke="#E8501F" stroke-width="2"/>
+        <line x1="827" y1="196" x2="827" y2="141" stroke="#E8501F" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="827" cy="196" r="5" fill="#17302C"/>
+        <circle class="hotspot" cx="844" cy="139" r="9" fill="none" stroke="#E8501F" stroke-width="2.5"/>
+      </g>
+    </svg>
+    <figcaption>Each photo from a capture flight is projected onto the terrain to find its ground footprint, so the software knows which tower it shows and where any fault sits.</figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="work-h">
+    <h2 id="work-h">What I do</h2>
+    <p>I'm the lead developer on the software behind helicopter powerline inspections at Utility Survey Solutions in Sydney. It sorts optical and thermal imagery to the assets it shows, places it on the terrain, and turns a day of flying into a report a network operator can act on.</p>
+    <p>Most of that is closed-source, so the projects below are the ones I can share. Day to day I work in Python, TypeScript and React, use GDAL and Esri for the geospatial side, test with pytest and Playwright, and lean on Claude Code and Codex for a lot of the heavy lifting.</p>
+  </section>
+
+  <section aria-labelledby="loggers-h">
+    <h2>Projects</h2>
+    <article class="feature">
+      <div>
+        <h3 id="loggers-h">Fault and mid-span loggers</h3>
+        <p class="stack">Node.js, Express, HTML, CSS, JavaScript</p>
+        <p>Observers used to write faults on paper in the aircraft, and someone typed them up afterwards. These two web apps replaced that. The server runs on a laptop on board, and anyone on the same network logs faults from their own device straight to a CSV for that flight or line.</p>
+        <ul>
+          <li>Fault buttons grouped by asset type, with pop-ups for the specific fault</li>
+          <li>Observer and depot set once and stamped on every record</li>
+          <li>One CSV per flight, with location, image references and notes</li>
+          <li>A lighter mid-span version for the spans between structures</li>
+        </ul>
+        <p class="links">
+          <a href="https://github.com/Lord-of-Aoili/powerline-fault-logger">Source code on GitHub</a>
+          <a href="https://www.youtube.com/watch?v=_0lU9sIuLnQ">Watch the demo</a>
+        </p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <a class="video" href="https://www.youtube.com/watch?v=_0lU9sIuLnQ" aria-label="Watch the fault logger demo on YouTube">
+            <img src="https://img.youtube.com/vi/_0lU9sIuLnQ/hqdefault.jpg" alt="Fault logger running in a browser" width="480" height="360" loading="lazy">
+          </a>
+          <figcaption>Fault logger demo</figcaption>
+        </figure>
+        <figure class="shot tall">
+          <img src="assets/midspan_logger.png" alt="Mid-span logger with buttons for each position along a dual and single line span" width="1634" height="1954" loading="lazy">
+          <figcaption>Mid-span logger</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <ul class="projects">
+      <li>
+        <div>
+          <h3>Rust on AWS Lambda</h3>
+          <p class="stack">Rust, AWS Lambda</p>
+          <span class="status">In progress</span>
+        </div>
+        <div>
+          <p>I'm learning Rust by rebuilding a piece of my day job in it: a small Lambda that takes a photo's GPS and camera details and returns its ground footprint as GeoJSON.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>RISC-V virtual machine</h3>
+          <p class="stack">C</p>
+        </div>
+        <div>
+          <p>A virtual machine that runs a simplified RISC-V instruction set, with 32 registers, memory-mapped I/O and a linked-list heap allocator. University project.</p>
+          <p><a href="https://github.com/Lord-of-Aoili/riscv-vm-in-c">Source code on GitHub</a></p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Pac-Man</h3>
+          <p class="stack">Java, JavaFX</p>
+        </div>
+        <div>
+          <p>Pac-Man built on a course scaffold, adding four ghost behaviours, power pellets and frightened mode, with the design patterns doing most of the work. University project.</p>
+          <p><a href="https://github.com/Lord-of-Aoili/pacman-javafx">Source code on GitHub</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <h2>Get in touch</h2>
+  <p class="contact">
+    <a href="mailto:readaluke@gmail.com">readaluke@gmail.com</a>
+    <a href="https://www.linkedin.com/in/luke-read-3a4201320/">LinkedIn</a>
+    <a href="https://github.com/Lord-of-Aoili">GitHub</a>
+  </p>
+</footer>
+
 </body>
 </html>

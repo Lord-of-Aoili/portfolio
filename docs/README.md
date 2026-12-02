@@ -2,7 +2,7 @@
 
 Software engineer in Sydney. Most of my day job is aerial powerline inspection: I build the software that takes what comes off a helicopter (optical and thermal imagery, GPS and flight logs) and turns it into something inspectors can review and report on. Most of that code is closed-source, so these are the projects I can share.
 
-[GitHub](https://github.com/Lord-of-Aoili) · [LinkedIn](https://www.linkedin.com/in/luke-read-3a4201320/) · [readaluke@gmail.com](mailto:readaluke@gmail.com)
+[Portfolio site](https://lord-of-aoili.github.io/portfolio/) · [GitHub](https://github.com/Lord-of-Aoili) · [LinkedIn](https://www.linkedin.com/in/luke-read-3a4201320/) · [readaluke@gmail.com](mailto:readaluke@gmail.com)
 
 ## Projects
 
@@ -15,8 +15,8 @@ JavaFX. Uni project: AI-driven ghosts and a lot of design patterns.
 ### [RISC-V Virtual Machine](projects/virtual_machine_in_C.md)
 C. A small RISC-V-style virtual machine with memory-mapped I/O.
 
-### [Card Finder](projects/card_finder_in_Python.md)
-Python, work in progress. Natural-language search over Magic cards using an LLM.
+### Rust on AWS Lambda
+Rust, in progress. Learning Rust by rebuilding a piece of my day job in it: a small Lambda that takes a photo's GPS and camera details and returns its ground footprint as GeoJSON.
 
 ## What I work with
 Python, TypeScript/JavaScript, React, SQL (SQLite), GDAL and Esri for the geospatial side, pytest and Playwright for testing, and Claude Code and Codex for a lot of the heavy lifting.

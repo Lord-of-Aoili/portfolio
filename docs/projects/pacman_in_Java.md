@@ -1,6 +1,5 @@
 # 🕹️ Pac-Man (JavaFX Implementation)
 
-![Pac-Man Screenshot](../assets/pacman.png)
 
 ## 🚀 Overview
 This is a **JavaFX-based Pac-Man game**, implemented as part of an **Object-Oriented Design** course. The game extends a provided scaffold by adding:
@@ -97,7 +96,6 @@ pacman-game/
 ---
 
 ## 🖼️ Screenshots
-![Pac-Man Gameplay](../assets/pacman.png)
 
 ---
 
