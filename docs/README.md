@@ -16,7 +16,7 @@ JavaFX. Uni project: AI-driven ghosts and a lot of design patterns.
 C. A small RISC-V-style virtual machine with memory-mapped I/O.
 
 ### Rust on AWS Lambda
-Rust, in progress. Learning Rust by rebuilding a piece of my day job in it: a small Lambda that takes a photo's GPS and camera details and returns its ground footprint as GeoJSON.
+Rust, in progress. A small image-processing project I'm using to learn Rust. It takes a photo and its camera metadata, calculates the photo's ground footprint polygon and returns it as GeoJSON, running on AWS Lambda.
 
 ## What I work with
 Python, TypeScript/JavaScript, React, SQL (SQLite), GDAL and Esri for the geospatial side, pytest and Playwright for testing, and Claude Code and Codex for a lot of the heavy lifting.
