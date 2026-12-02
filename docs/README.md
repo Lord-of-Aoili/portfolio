@@ -1,55 +1,22 @@
-# 🏆 Welcome to My Portfolio
+# Luke Read
 
-👋 Hi, I'm **Luke Read**! I'm a **software engineer** passionate about building innovative solutions in **C, Java, Python**, and more. This portfolio showcases my key projects across different domains.
+Software engineer in Sydney. Most of my day job is aerial powerline inspection: I build the software that takes what comes off a helicopter (optical and thermal imagery, GPS and flight logs) and turns it into something inspectors can review and report on. Most of that code is closed-source, so these are the projects I can share.
 
-🔗 [GitHub Profile](https://github.com/Lord-of-Aoili) | 📫 [Contact Me](mailto:readaluke@gmail.com)
+[GitHub](https://github.com/Lord-of-Aoili) · [LinkedIn](https://www.linkedin.com/in/luke-read-3a4201320/) · [readaluke@gmail.com](mailto:readaluke@gmail.com)
 
----
+## Projects
 
-## 📌 Featured Projects
+### [Power Line Fault & Mid-Span Loggers](projects/web_loggers.md)
+Node.js / Express. Two web apps that replaced paper fault logging in the aircraft during line inspections. They log straight to one CSV per flight or line.
 
-### **⚡ Power Line Fault Logger**  
-📜 *A Node.js web-based tool for logging power line faults efficiently with CSV storage and REST APIs.*  
-[🔗 View Project](projects/web_loggers.md)
+### [Pac-Man](projects/pacman_in_Java.md)
+JavaFX. Uni project: AI-driven ghosts and a lot of design patterns.
 
-![Power Line Logger](assets/logger-thumbnail.png)
+### [RISC-V Virtual Machine](projects/virtual_machine_in_C.md)
+C. A small RISC-V-style virtual machine with memory-mapped I/O.
 
----
+### [Card Finder](projects/card_finder_in_Python.md)
+Python, work in progress. Natural-language search over Magic cards using an LLM.
 
-### **🕹️ Pac-Man (JavaFX)**  
-🎮 *A Java-based Pac-Man game with enhanced AI-driven ghosts and power-ups, following OOP design patterns.*  
-[🔗 View Project](projects/pacman_in_Java.md)
-
-![Pac-Man](assets/pacman-thumbnail.png)
-
----
-
-### **🖥️ Virtual Machine (C)**  
-💾 *A RISC-V-inspired Virtual Machine written in C, capable of executing machine instructions and managing memory dynamically.*  
-[🔗 View Project](projects/virtual_machine_in_C.md)
-
-![Virtual Machine](assets/vm-thumbnail.png)
-
----
-
-### **🐉 Card Finder (Python) (Work in Progress)**
-🃏 *A Python-based card detection and analysis tool.*  
-🚧 *Currently in development—stay tuned!*
-
----
-
-## 🛠️ Skills & Technologies
-✅ **Languages:** C, Java, Python, JavaScript  
-✅ **Frameworks & Tools:** JavaFX, Docsify, Express.js, Node.js, Docker  
-✅ **Concepts:** AI, Virtual Machines, OOP, Design Patterns, Data Structures  
-
----
-
-## 📫 Get in Touch  
-If you're interested in my work or have any questions, feel free to reach out!  
-📧 Email: [readaluke@gmail.com](mailto:readaluke@gmail.com)  
-🔗 GitHub: [github.com/Lord-of-Aoili](https://github.com/Lord-of-Aoili)
-
----
-
-🔄 **[View All Projects](#📌-featured-projects)**
+## What I work with
+Python, TypeScript/JavaScript, React, SQL (SQLite), GDAL and Esri for the geospatial side, pytest and Playwright for testing, and Claude Code and Codex for a lot of the heavy lifting.

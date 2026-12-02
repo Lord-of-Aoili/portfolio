@@ -1,113 +1,37 @@
-# ⚡ Power Line Fault Logger
+# Power Line Fault & Mid-Span Loggers
 
-![Logger Screenshot](../assets/logger.png)
+Two small web apps that replaced paper logging in the aircraft during powerline inspections. Observers used to write faults down on paper and someone typed them up afterwards. Now each fault is logged straight to a CSV as it's spotted, so the data is cleaner and more useful by the time it's back on the ground.
 
-## 🚀 Overview
-The **Power Line Fault Logger** is a web-based tool that allows users to efficiently record power line faults. It features:
-- A **web-based interface** for selecting fault types
-- **CSV logging** for fault reports
-- **Real-time updates** with an Express.js backend
-- **Observer & Depot management**
-- **Downloadable reports** in CSV format
-- **Server shutdown control**
+The server runs on a laptop in the aircraft, and any device on the same network can log to it through the browser.
 
-## 🖥️ Web Interface
-The frontend is a clean, structured UI built with **HTML, CSS, and JavaScript**, featuring:
-- **Categorized fault buttons** (Poles, Crossarms, Conductors, etc.)
-- **Modal pop-ups** for detailed fault specifications
-- **Observer & Depot selection**
-- **Connection status bar** to indicate server availability
-- **Download CSV** and **Shutdown** buttons
+**Source code:** [github.com/Lord-of-Aoili/powerline-fault-logger](https://github.com/Lord-of-Aoili/powerline-fault-logger)
 
-🔗 **Live Demo:** 
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000;">
-    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
-        src="https://www.youtube.com/embed/_0lU9sIuLnQ" 
-        frameborder="0" allowfullscreen>
-    </iframe>
-</div>
-📜 **Source Code:** [GitHub Repository](https://github.com/Lord-of-Aoili/powerline-fault-logger)
+## Demo
 
-## 🔧 Installation & Setup
+[![Fault logger demo video](https://img.youtube.com/vi/_0lU9sIuLnQ/hqdefault.jpg)](https://www.youtube.com/watch?v=_0lU9sIuLnQ)
 
-### **1️⃣ Clone the Repository**
+*Click to watch the fault logger in use on YouTube.*
+
+## Fault Logger
+- Fault buttons grouped by asset type (poles, crossarms, conductors and so on), with pop-ups for the specific fault
+- Observer and depot set once per session and stamped on every record
+- One CSV per flight, named by date and flight number, with a "New Flight" button
+- Records include location, WASP ID, label, image references, depot, vicinity, bush fire area, date, observer and notes
+- Download the CSV or shut the server down from the UI
+
+## Mid-Span Logger
+A lighter version for the spans between structures. Set the line once, then tap where on the span the issue is (left, middle, right, top, bottom). Each tap is logged with the line, face and a timestamp to one CSV per line.
+
+![Mid-span logger](https://raw.githubusercontent.com/Lord-of-Aoili/portfolio/main/docs/assets/midspan_logger.png)
+
+## Running it
 ```sh
 git clone https://github.com/Lord-of-Aoili/powerline-fault-logger
-cd logger-app
-```
-
-### **2️⃣ Install Dependencies**
-```sh
+cd powerline-fault-logger/app        # or mid-span-logger/app
 npm install
-```
-
-### **3️⃣ Run the Server**
-```sh
 node app.js
 ```
-or, for live reloading:
-```sh
-nodemon app.js
-```
+Then open `http://localhost:3000`, or `http://<laptop-ip>:3000` from another device on the network.
 
-### **4️⃣ Open the Web Interface**
-```
-http://localhost:3000
-```
-or access it from another device via:
-```
-http://YOUR_IP:3000
-```
-
-## 🎯 How It Works
-
-### **Fault Logging**
-1. Click a **fault category** (e.g., Pole, Crossarm, Conductor).
-2. Choose a **specific fault type** from the pop-up modal.
-3. The fault is logged automatically in the CSV file.
-
-### **Setting Observer & Depot**
-1. Click **"Set Observer"** to enter observer name.
-2. Click **"Set Depot"** to enter depot name.
-3. The values are stored and used for logs.
-
-### **Downloading Logs**
-1. Click **"Download CSV"** to download fault reports.
-2. The CSV file is automatically named with the date & flight number.
-
-### **Server Shutdown**
-- Click **"Shutdown Server"** to stop logging operations.
-
-## 📜 API Endpoints
-| Method | Endpoint            | Description |
-|--------|---------------------|-------------|
-| `POST` | `/log`              | Log a new fault record |
-| `GET`  | `/current-flight`   | Get the latest flight number |
-| `POST` | `/new-flight`       | Create a new flight log |
-| `GET`  | `/check-file`       | Check if a flight log exists |
-| `POST` | `/shutdown`         | Gracefully shut down the server |
-| `GET`  | `/health`           | Check server status |
-
-## 🏗️ Project Structure
-```
-fault-logger/
-│── public/          # Front-end assets (JS, CSS, HTML)
-│── logs/            # CSV log storage
-│── docs/            # Docsify documentation
-│── index.html       # Web interface
-│── script.js        # JavaScript logic
-│── style.css        # UI styling
-│── app.js           # Express server
-│── package.json     # Dependencies and scripts
-│── README.md        # Project overview
-```
-
-## 🖼️ Screenshots
-![Fault Logger UI](../assets/logger.png)
-
-## 📜 License
-This project is licensed under the MIT License.
-
-## 🔗 Related Links
-- 🔗 [GitHub Repository](https://github.com/Lord-of-Aoili/powerline-fault-logger)
-
+## Built with
+Node.js, Express, and plain HTML, CSS and JavaScript.
