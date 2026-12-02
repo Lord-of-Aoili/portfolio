@@ -59,20 +59,20 @@
   }
 
   .plan { margin: clamp(32px, 6vw, 56px) 0 0; }
-  .plan svg { display: block; width: 100%; height: auto; background: var(--paper-deep); border-radius: 3px; }
+  .window {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(23, 48, 44, 0.45);
+    box-shadow: 0 2px 4px rgba(23, 48, 44, 0.12), 0 28px 56px -16px rgba(23, 48, 44, 0.5);
+    background: #0d1716;
+  }
+  .window video { display: block; width: 100%; height: auto; }
   .plan figcaption {
     margin-top: 10px;
     max-width: 70ch;
     font-size: 0.9rem;
     color: var(--ink-soft);
     font-variation-settings: "wdth" 90;
-  }
-  .footprint { animation: sweep 7s cubic-bezier(.45,.05,.4,1) 0.4s 1 both; }
-  .hotspot { opacity: 0; animation: flare 0.6s ease-out 5.6s 1 forwards; }
-  @keyframes sweep { from { transform: translateX(-560px); } to { transform: translateX(0); } }
-  @keyframes flare { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    .footprint, .hotspot { animation: none; opacity: 1; transform: none; }
   }
 
   /* ---------- Body ---------- */
@@ -157,48 +157,10 @@
   <p class="role">I build software for aerial powerline inspection, from the aircraft to the client report.</p>
 
   <figure class="plan">
-    <svg viewBox="0 0 1120 300" role="img" aria-labelledby="plan-title">
-      <title id="plan-title">Plan view of a transmission line with a photo's ground footprint moving along it</title>
-      <!-- terrain contours -->
-      <g fill="none" stroke="#C3D0C9" stroke-width="1.2">
-        <path d="M-20 60 C 160 20, 300 110, 480 70 S 820 10, 1140 80"/>
-        <path d="M-20 100 C 180 60, 320 150, 500 110 S 840 50, 1140 120"/>
-        <path d="M-20 225 C 200 190, 380 270, 560 230 S 900 190, 1140 250"/>
-        <path d="M-20 265 C 220 235, 400 305, 590 268 S 920 235, 1140 285"/>
-        <path d="M640 150 c 40 -40, 130 -40, 160 0 s -40 60, -90 50 s -100 -20, -70 -50z"/>
-        <path d="M665 152 c 25 -22, 80 -22, 100 0 s -25 34, -55 28 s -62 -12, -45 -28z"/>
-        <path d="M170 160 c 30 -26, 90 -20, 104 6 s -36 40, -70 32 s -58 -20, -34 -38z"/>
-      </g>
-      <!-- easement corridor -->
-      <path d="M0 155 L1120 135" stroke="#DDE5E0" stroke-width="0"/>
-      <g stroke="#B5C4BC" stroke-width="1" stroke-dasharray="6 6">
-        <line x1="0" y1="128" x2="1120" y2="108"/>
-        <line x1="0" y1="182" x2="1120" y2="162"/>
-      </g>
-      <!-- conductors -->
-      <g stroke="#4D6B66" stroke-width="1.6" fill="none">
-        <line x1="0" y1="149" x2="1120" y2="129"/>
-        <line x1="0" y1="161" x2="1120" y2="141"/>
-      </g>
-      <!-- towers -->
-      <g fill="#E9EEEA" stroke="#17302C" stroke-width="2">
-        <rect x="54"  y="145" width="20" height="20" transform="rotate(-1 64 155)"/>
-        <rect x="314" y="140" width="20" height="20" transform="rotate(-1 324 150)"/>
-        <rect x="574" y="136" width="20" height="20" transform="rotate(-1 584 146)"/>
-        <rect x="834" y="131" width="20" height="20" transform="rotate(-1 844 141)"/>
-        <rect x="1094" y="126" width="20" height="20" transform="rotate(-1 1104 136)"/>
-      </g>
-      <!-- flight track -->
-      <path d="M0 205 L1120 185" stroke="#17302C" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
-      <!-- photo footprint sweeping along the line -->
-      <g class="footprint">
-        <polygon points="750,104 900,96 920,176 734,186" fill="rgba(232,80,31,0.12)" stroke="#E8501F" stroke-width="2"/>
-        <line x1="827" y1="196" x2="827" y2="141" stroke="#E8501F" stroke-width="1" stroke-dasharray="3 3"/>
-        <circle cx="827" cy="196" r="5" fill="#17302C"/>
-        <circle class="hotspot" cx="844" cy="139" r="9" fill="none" stroke="#E8501F" stroke-width="2.5"/>
-      </g>
-    </svg>
-    <figcaption>Each photo from a capture flight is projected onto the terrain to find its ground footprint, so the software knows which tower it shows and where any fault sits.</figcaption>
+    <div class="window">
+      <video id="hero-video" src="assets/hero.mp4" poster="assets/hero-poster.jpg" width="1920" height="534" autoplay muted loop playsinline preload="metadata" aria-label="Helicopter footage playing alongside a map, with the camera's ground footprint moving along the flight track"></video>
+    </div>
+    <figcaption>Helicopter footage playing in sync with its flight track. The orange box is where the camera is looking on the ground, worked out from GPS, heading and terrain. From the review software I built.</figcaption>
   </figure>
 </header>
 
@@ -285,5 +247,14 @@
   </p>
 </footer>
 
+<script>
+  // Respect reduced-motion: show the still frame with controls instead of autoplaying.
+  (function () {
+    var v = document.getElementById('hero-video');
+    if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    }
+  })();
+</script>
 </body>
 </html>
